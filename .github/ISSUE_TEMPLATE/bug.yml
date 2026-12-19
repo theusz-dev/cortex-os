@@ -1,0 +1,22 @@
+name: Bug
+description: Algo não funciona como esperado
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Não cole trechos das suas notas. Se precisar de exemplo, reproduza no vault de demonstração."
+  - type: input
+    id: version
+    attributes: { label: Versão do Cortex OS, placeholder: "0.1.0" }
+    validations: { required: true }
+  - type: input
+    id: macos
+    attributes: { label: Versão do macOS }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: O que aconteceu e o que você esperava }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Passos para reproduzir }

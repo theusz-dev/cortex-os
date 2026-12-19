@@ -1,0 +1,20 @@
+filters:
+  and:
+    - file.inFolder("1. Projetos/Tasks")
+    - type == "task"
+views:
+  - type: kanban
+    name: Quadro
+    groupBy:
+      property: status
+      direction: ASC
+    boardColumns:
+      - To Do
+      - In Progress
+      - Done
+  - type: table
+    name: Lista
+    order:
+      - file.name
+      - status
+      - priority

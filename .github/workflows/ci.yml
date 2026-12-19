@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Compilar e testar
+    runs-on: xcode-27   # macOS 27, Apple Silicon
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testes
+        # Os testes que dependem de vault-copia/ se desligam sozinhos quando ela não existe.
+        run: |
+          xcodebuild test \
+            -project CortexOS/CortexOS.xcodeproj -scheme CortexOS \
+            -destination 'platform=macOS' -derivedDataPath build \
+            CODE_SIGN_IDENTITY=- | tail -n 40
+          exit "${PIPESTATUS[0]}"
+        shell: bash

@@ -1,0 +1,12 @@
+# Cópia do vault: tem git próprio e conteúdo pessoal (Diário). Nunca entra neste repositório.
+vault-copia/
+
+# Saída de build
+build/
+DerivedData/
+
+# Xcode por usuário
+xcuserdata/
+*.xcuserstate
+
+.DS_Store

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cortex OS — app nativo de macOS para o seu vault do Obsidian</title>
+<meta name="description" content="App nativo de macOS, open source, para ler, escrever e organizar um vault do Obsidian: prévia ao vivo, Bases em kanban, galeria de prompts e captura rápida. Suas notas continuam Markdown.">
+<meta property="og:title" content="Cortex OS">
+<meta property="og:description" content="App nativo de macOS para o seu vault do Obsidian. As notas continuam Markdown.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#08090a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="w">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="22" height="22">Cortex OS</a>
+  <a class="l" href="#recursos">Recursos</a>
+  <a class="l" href="#instalar">Instalar</a>
+  <a class="l" href="#prompts">Prompts</a>
+  <a class="l" href="#seguranca">Segurança</a>
+  <a class="btn" href="https://github.com/__REPO__">GitHub ↗</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+  <span class="tag">v0.x · protótipo · macOS 27 · MIT</span>
+  <h1>O seu vault do Obsidian, <span>num app nativo para o Mac.</span></h1>
+  <p class="s">Edite com prévia ao vivo, organize em kanban e copie prompts prontos. As notas continuam Markdown, e o Obsidian segue funcionando em todos os seus aparelhos.</p>
+  <div class="row">
+    <a class="btn p" href="https://github.com/__REPO__/releases">Baixar para macOS</a>
+    <a class="btn" href="#instalar">Compilar do código</a>
+  </div>
+
+  <div class="win" aria-hidden="true">
+    <div class="tb"><i></i><i></i><i></i><span>Bem-vindo.md</span></div>
+    <div class="cols">
+      <div class="sb">
+        <div class="g">Vault</div>
+        <div class="r">0. Inbox</div><div class="r">1. Projetos</div><div class="r">2. Areas</div><div class="r on">3. Recursos</div>
+        <div class="g">Bases</div><div class="r">Tasks</div>
+        <div class="g">Prompts</div><div class="r">Galeria</div>
+      </div>
+      <div class="ed">
+        <h4>Bem-vindo ao vault</h4>
+        <p>Esta nota é só um arquivo Markdown. Links como <span class="lk">Escrever a primeira nota</span> abrem a nota; os que ainda não existem ficam <span class="nl">assim</span>.</p>
+        <p class="cur">Na linha do cursor a sintaxe aparece: <span class="sx">**</span><b>negrito</b><span class="sx">**</span></p>
+        <div class="tk d"><i></i>Ler a documentação</div>
+        <div class="tk"><i></i>Testar a galeria de prompts</div>
+      </div>
+      <div class="ip">
+        <div class="g">Propriedades</div>
+        <div class="p"><span>type</span><b>study</b></div>
+        <div class="p"><span>status</span><b>seed</b></div>
+        <div class="p"><span>updated</span><b>2026-01-01</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Ilustração da interface. Capturas reais, com o vault de demonstração, entram numa próxima versão.</p>
+</div></header>
+
+<section id="recursos"><div class="w">
+  <div class="head"><h2>Tudo em Markdown.<br>Nada de formato novo.</h2><p>O app lê e grava os mesmos arquivos do Obsidian, só quando você age. Apague o app e nenhuma nota se perde.</p></div>
+  <div class="grid3">
+    <div><h3>Editor com prévia ao vivo</h3><p>A sintaxe só aparece na linha do cursor. Salvamento automático e histórico local de 30 dias.</p></div>
+    <div><h3>Propriedades em formulário</h3><p>O YAML vira menus e etiquetas. Só a linha alterada muda no arquivo.</p></div>
+    <div><h3>Bases em tabela e kanban</h3><p>Lê os seus <code>.base</code>. Arrastar um card grava o status na nota, nunca na Base.</p></div>
+    <div><h3>Galeria de prompts</h3><p>Copie o prompt de uma nota preenchendo as <code>{{VARIÁVEIS}}</code> num formulário.</p></div>
+    <div><h3>Captura rápida</h3><p>Um atalho global manda a ideia para o <code>Inbox.md</code>, mesmo com a janela fechada.</p></div>
+    <div><h3>Busca ⌘K e links</h3><p>Texto completo, <code>[[wikilinks]]</code> e backlinks. Abre a nota em milissegundos.</p></div>
+  </div>
+</div></section>
+
+<section id="instalar"><div class="w">
+  <div class="head"><h2>Instalação</h2><p>Precisa de macOS 27 e Xcode 27. O app <b>não é assinado nem notarizado</b>, então compilar é o caminho mais simples.</p></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Compile</h3><p>Baixe o código e gere o app.</p>
+      <div class="code"><button class="copy" type="button">Copiar</button><pre><code>git clone https://github.com/__REPO__.git
+cd cortex-os
+xcodebuild -project CortexOS/CortexOS.xcodeproj -scheme CortexOS \
+  -configuration Release -derivedDataPath build CODE_SIGN_IDENTITY=- build</code></pre></div></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Escolha um vault</h3><p>Ainda não há seletor de pasta. Comece pelo vault de demonstração, só com notas inventadas.</p>
+      <div class="code"><button class="copy" type="button">Copiar</button><pre><code>defaults write local.cortexos.CortexOS vaultPath "$PWD/examples/demo-vault"</code></pre></div></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Abra o app</h3><p>Não pede nenhuma permissão do macOS.</p>
+      <div class="code"><button class="copy" type="button">Copiar</button><pre><code>open build/Build/Products/Release/CortexOS.app</code></pre></div></div></div>
+  </div>
+  <div class="callout"><b>Prefere baixar pronto?</b> Pegue o <code>.zip</code> em <a href="https://github.com/__REPO__/releases">Releases</a> e confira o <code>.sha256</code>; o macOS bloqueia a primeira abertura (Ajustes › Privacidade e Segurança › Abrir mesmo assim). <a href="https://github.com/__REPO__/blob/main/docs/instalacao.md">Guia completo ›</a></div>
+</div></section>
+
+<section id="prompts"><div class="w">
+  <div class="head"><h2>Uma nota Markdown vira um prompt</h2><p>Nenhum formato novo: siga este modelo e a galeria entende.</p></div>
+  <div class="two">
+    <div class="code"><button class="copy" type="button">Copiar</button>
+<pre><code><span class="y">---</span>
+type: prompt
+category: writing
+favorito: false
+<span class="y">---</span>
+# Revisar texto
+
+## 📋 Prompt (Copiar e Colar)
+
+```markdown
+Revise o texto para o público <span class="v">{{PUBLICO}}</span>.
+Mantenha o tom <span class="v">{{TOM}}</span>.
+```
+
+## 🔧 Variáveis / Substituições
+- `{{PUBLICO}}` — quem vai ler
+- `{{TOM}}` — formal, casual…</code></pre></div>
+    <ul class="list">
+      <li><b>A seção</b> tem um título com <code>📋 Prompt</code>.</li>
+      <li><b>O prompt</b> é o primeiro bloco de código dela; copiar leva só o conteúdo.</li>
+      <li><b>Cada <code>{{NOME}}</code></b> vira um campo. Campos vazios são permitidos, e o app avisa.</li>
+      <li><b>Código dentro do prompt?</b> Abra o bloco externo com quatro acentos graves.</li>
+      <li><b>Favorito</b> grava <code>favorito: true</code> no YAML.</li>
+      <li><a class="link" href="https://github.com/__REPO__/blob/main/docs/prompts.md">Guia completo de prompts ›</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="seguranca"><div class="w">
+  <div class="head"><h2>Seus dados vêm primeiro</h2><p>Um app que grava nas suas notas precisa merecer confiança. Por isso ele é conservador, e por isso ainda é um protótipo.</p></div>
+  <div class="grid3">
+    <div><h3>Trabalhe numa cópia</h3><p>O app recusa pastas dentro do iCloud, onde ficam os vaults do Obsidian. Copie o vault e use <code>git diff</code> para ver o que mudou.</p></div>
+    <div><h3>Nada se perde</h3><p>Gravação atômica, conferência de conflito e histórico de 30 dias só no seu Mac.</p></div>
+    <div><h3>Áreas protegidas</h3><p><code>.obsidian/</code>, Templates, Arquivo e os <code>.base</code> nunca são gravados.</p></div>
+    <div><h3>Sem rede</h3><p>Nenhuma telemetria, conta ou servidor.</p></div>
+    <div><h3>Sem permissões</h3><p>Nada de Acessibilidade nem de monitoramento de teclado.</p></div>
+    <div><h3>Testado</h3><p>Mais de 200 testes, incluindo ida e volta de um vault inteiro.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="w">
+  <div class="head"><h2>Perguntas frequentes</h2></div>
+  <div class="faq">
+    <details><summary>Funciona no iPad ou no Windows?</summary><p>Não. É só macOS 27 em Apple Silicon. O Obsidian cuida dos outros aparelhos com os mesmos arquivos.</p></details>
+    <details><summary>Meu vault precisa ter a mesma estrutura de pastas?</summary><p>Para os recursos completos, sim: <code>0. Inbox/Inbox.md</code>, <code>1. Projetos/Tasks</code> e <code>3. Recursos/Ferramentas/Prompts</code>. Qualquer nota abre e edita em qualquer pasta. <a href="https://github.com/__REPO__/blob/main/docs/estrutura-do-vault.md">Ver a estrutura ›</a></p></details>
+    <details><summary>Por que não está notarizado nem na App Store?</summary><p>Isso exige a conta paga de desenvolvedor da Apple. Por ora é código aberto: compile você mesmo ou use a release e libere a primeira abertura.</p></details>
+    <details><summary>Foi mesmo escrito por uma IA?</summary><p>Sim, a partir de uma especificação, com revisão e testes. Por isso o aviso de protótipo e a insistência em trabalhar numa cópia. Contribuições são bem-vindas.</p></details>
+    <details><summary>Como recebo as atualizações?</summary><p>Cada versão é uma <a href="https://github.com/__REPO__/releases">release</a> no GitHub, com changelog. Ainda não há atualização automática no app.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <span>Cortex OS · MIT · não afiliado ao Obsidian</span>
+  <span><a href="https://github.com/__REPO__">GitHub</a> · <a href="https://github.com/__REPO__/releases">Releases</a> · <a href="https://github.com/__REPO__/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/__REPO__/issues">Issues</a> · <a href="https://github.com/__REPO__/blob/main/CONTRIBUTING.md">Contribuir</a></span>
+</div></footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.parentElement.querySelector('code').innerText;
+    var done=function(){var o=b.textContent;b.textContent='Copiado ✓';setTimeout(function(){b.textContent=o},1400)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done)}
+  });
+});
+</script>
+</body>
+</html>

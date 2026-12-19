@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir que a tag bate com a versão do projeto
+        id: version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PROJECT_VERSION="$(grep -m1 'MARKETING_VERSION' CortexOS/CortexOS.xcodeproj/project.pbxproj | sed -E 's/.*= *"?([^";]+)"?;.*/\1/')"
+          echo "tag=$TAG_VERSION projeto=$PROJECT_VERSION"
+          if [ "$TAG_VERSION" != "$PROJECT_VERSION" ]; then
+            echo "::error::A tag v$TAG_VERSION não bate com MARKETING_VERSION=$PROJECT_VERSION. Rode scripts/bump-version.sh $TAG_VERSION e refaça a tag."
+            exit 1
+          fi
+          echo "version=$TAG_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Testes
+        run: |
+          xcodebuild test \
+            -project CortexOS/CortexOS.xcodeproj -scheme CortexOS \
+            -destination 'platform=macOS' -derivedDataPath build CODE_SIGN_IDENTITY=- | tail -n 20
+          exit "${PIPESTATUS[0]}"
+        shell: bash
+
+      - name: Compilar (Release)
+        run: |
+          xcodebuild build \
+            -project CortexOS/CortexOS.xcodeproj -scheme CortexOS -configuration Release \
+            -derivedDataPath build CODE_SIGN_IDENTITY=- \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" | tail -n 10
+          exit "${PIPESTATUS[0]}"
+        shell: bash
+
+      - name: Empacotar
+        run: |
+          NAME="CortexOS-${{ steps.version.outputs.version }}"
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/Build/Products/Release/CortexOS.app "$NAME.zip"
+          shasum -a 256 "$NAME.zip" > "$NAME.zip.sha256"
+          cat "$NAME.zip.sha256"
+
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NAME="CortexOS-${{ steps.version.outputs.version }}"
+          NOTES="App **não assinado nem notarizado**: veja [docs/instalacao.md](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/docs/instalacao.md) para liberar a primeira abertura. Versões 0.x são protótipos: use numa cópia do vault."
+          PRE=""
+          case "${{ steps.version.outputs.version }}" in 0.*) PRE="--prerelease" ;; esac
+          gh release create "${{ github.ref_name }}" "$NAME.zip" "$NAME.zip.sha256" \
+            --title "Cortex OS ${{ steps.version.outputs.version }}" \
+            --generate-notes --notes "$NOTES" $PRE
