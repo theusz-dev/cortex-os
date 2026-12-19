@@ -41,7 +41,9 @@ struct VaultLockTests {
         #expect(VaultLocation.isBlocked(URL(filePath: path)))
     }
 
-    @Test("Um link simbólico que leva ao vault real fica bloqueado")
+    // Precisa que o destino exista: um link para um caminho inexistente não se resolve (é o caso do CI).
+    @Test("Um link simbólico que leva ao vault real fica bloqueado",
+          .enabled(if: FileManager.default.fileExists(atPath: VaultLockTests.realVault)))
     func blocksSymlinks() throws {
         let root = TestSupport.temporaryDirectory()
         let link = root.appending(path: "parece-uma-copia")
