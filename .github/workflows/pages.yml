@@ -22,7 +22,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Apontar os links para este repositório
         run: sed -i "s|__REPO__|${{ github.repository }}|g" site/*.html
       - uses: actions/configure-pages@v5
