@@ -26,7 +26,7 @@ jobs:
       - name: Apontar os links para este repositório
         run: sed -i "s|__REPO__|${{ github.repository }}|g" site/*.html
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deployment
