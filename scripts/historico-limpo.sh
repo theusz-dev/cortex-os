@@ -20,6 +20,16 @@ TREE="$(git rev-parse 'HEAD^{tree}')"
 MSG="${2:-Cortex OS 0.1.0: primeira versão pública (protótipo)}"
 # Depois da primeira publicação, empilha em cima do que já está no GitHub (sem force push).
 if git rev-parse --verify -q github/main >/dev/null; then
+  git fetch -q github main
+  # Se algo entrou direto no GitHub (um PR aceito, um commit pelo site), traga para a main local antes;
+  # senão o novo commit desfaria essa mudança.
+  if [[ "$(git rev-parse github/main)" != "$(git rev-parse -q --verify publicar || true)" ]]; then
+    echo "A main do GitHub tem commits que a branch 'publicar' não tem:" >&2
+    git log --oneline publicar..github/main >&2 || true
+    echo "Traga-os para a main local e rode de novo:" >&2
+    echo "  git cherry-pick publicar..github/main && git branch -f publicar github/main" >&2
+    exit 1
+  fi
   COMMIT="$(git commit-tree "$TREE" -p github/main -m "$MSG")"
 else
   COMMIT="$(git commit-tree "$TREE" -m "$MSG")"
