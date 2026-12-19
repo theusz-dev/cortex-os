@@ -14,7 +14,7 @@ struct VaultLockTests {
         realVault + "/1. Projetos",
         realVault + "/./1. Projetos/../",
         home + "/Library/Mobile Documents/com~apple~CloudDocs/Outra pasta",
-        home + "/Developer/cortex-os/vault-copia/../../../Library/Mobile Documents/iCloud~md~obsidian/Documents/Cortex",
+        home + "/Documents/dev/cortex-os/vault-copia/../../../../Library/Mobile Documents/iCloud~md~obsidian/Documents/Cortex",
     ])
     func blocksTheRealVault(_ path: String) {
         #expect(VaultLocation.isBlocked(URL(filePath: path)))
@@ -57,7 +57,7 @@ struct VaultLockTests {
     func allowsTheCopy() {
         #expect(!VaultLocation.isBlocked(VaultLocation.defaultURL))
         #expect(!VaultLocation.isBlocked(TestSupport.temporaryDirectory()))
-        #expect(!VaultLocation.isBlocked(URL(filePath: Self.home + "/Developer/cortex-os/vault-copia")))
+        #expect(!VaultLocation.isBlocked(URL(filePath: Self.home + "/Documents/dev/cortex-os/vault-copia")))
     }
 
     @Test("O histórico nunca fica em Mobile Documents nem numa pasta que a contém")

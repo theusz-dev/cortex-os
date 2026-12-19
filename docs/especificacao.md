@@ -28,7 +28,7 @@
 O app abre **qualquer pasta de vault**, escolhida nas configurações. Durante o protótipo, essa pasta é uma cópia fora do iCloud.
 
 ```text
-~/Developer/cortex-os/          # repositório git local do código (criado no M0)
+~/Documents/dev/cortex-os/          # repositório git local do código (criado no M0)
 ├── CortexOS/                   # projeto Xcode
 ├── vault-copia/                # cópia do Cortex (git local próprio, nunca enviado)
 ├── scripts/atualizar-copia.sh  # recria a cópia a partir do vault real

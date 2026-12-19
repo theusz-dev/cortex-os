@@ -2,7 +2,7 @@ import Foundation
 
 /// Onde fica o vault que o app abre.
 ///
-/// Modo protótipo: o app só aceita a cópia local (`~/Developer/cortex-os/vault-copia`).
+/// Modo protótipo: o app só aceita a cópia local (`~/Documents/dev/cortex-os/vault-copia`).
 /// Qualquer caminho dentro de `Library/Mobile Documents/` (o vault real no iCloud) é recusado
 /// até o checklist 🚦 da especificação passar e o usuário aprovar a troca.
 nonisolated enum VaultLocation {
@@ -10,7 +10,7 @@ nonisolated enum VaultLocation {
 
     static var defaultURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
-            .appending(path: "Developer/cortex-os/vault-copia", directoryHint: .isDirectory)
+            .appending(path: "Documents/dev/cortex-os/vault-copia", directoryHint: .isDirectory)
     }
 
     static var current: URL {

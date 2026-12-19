@@ -30,6 +30,10 @@ if git rev-parse --verify -q github/main >/dev/null; then
     echo "  git cherry-pick publicar..github/main && git branch -f publicar github/main" >&2
     exit 1
   fi
+  if [[ "$(git rev-parse 'github/main^{tree}')" == "$TREE" ]]; then
+    echo "Nada novo para publicar: o GitHub já tem exatamente estes arquivos." >&2
+    exit 1
+  fi
   COMMIT="$(git commit-tree "$TREE" -p github/main -m "$MSG")"
 else
   COMMIT="$(git commit-tree "$TREE" -m "$MSG")"

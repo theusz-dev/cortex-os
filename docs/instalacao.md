@@ -26,7 +26,7 @@ Compilado por você, o app abre sem aviso do Gatekeeper.
 Só rode o `xattr` num app que você baixou da página oficial de Releases do projeto e cujo `.sha256` conferiu.
 
 ## Escolher o vault
-Ainda **não há seletor de pasta**. Por padrão o app abre `~/Developer/cortex-os/vault-copia`. Para outra pasta, com o app fechado:
+Ainda **não há seletor de pasta**. Por padrão o app abre `~/Documents/dev/cortex-os/vault-copia`. Para outra pasta, com o app fechado:
 ```bash
 defaults write local.cortexos.CortexOS vaultPath "/caminho/do/seu/vault"
 ```
