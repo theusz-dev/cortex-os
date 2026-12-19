@@ -25,6 +25,13 @@ jobs:
           xcodebuild test \
             -project CortexOS/CortexOS.xcodeproj -scheme CortexOS \
             -destination 'platform=macOS' -derivedDataPath build \
-            CODE_SIGN_IDENTITY=- | tail -n 40
-          exit "${PIPESTATUS[0]}"
-        shell: bash
+            CODE_SIGN_IDENTITY=- > build-test.log 2>&1
+          status=$?
+          tail -n 15 build-test.log
+          if [ "$status" -ne 0 ]; then
+            echo "::group::Falhas"
+            grep -nE "✘|recorded an issue|error:|Expectation failed" build-test.log | head -60
+            echo "::endgroup::"
+          fi
+          exit "$status"
+        shell: bash {0}

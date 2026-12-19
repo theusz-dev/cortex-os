@@ -2,7 +2,8 @@
 # Gera a branch `publicar` com UM commit, a partir do estado atual de HEAD, sem histórico anterior
 # e com uma identidade pública (noreply). Não mexe na main nem no checkout, e não envia nada.
 #
-# Uso: scripts/historico-limpo.sh [usuario-do-github]
+# Uso: scripts/historico-limpo.sh [usuario-do-github] [mensagem do commit]
+# Antes da primeira publicação gera 1 commit raiz; depois, 1 commit novo sobre github/main.
 set -euo pipefail
 USUARIO="${1:-theusz-dev}"
 cd "$(git rev-parse --show-toplevel)"
@@ -16,7 +17,13 @@ export GIT_AUTHOR_NAME="$USUARIO" GIT_COMMITTER_NAME="$USUARIO"
 export GIT_AUTHOR_EMAIL="$USUARIO@users.noreply.github.com" GIT_COMMITTER_EMAIL="$USUARIO@users.noreply.github.com"
 
 TREE="$(git rev-parse 'HEAD^{tree}')"
-COMMIT="$(git commit-tree "$TREE" -m "Cortex OS 0.1.0: primeira versão pública (protótipo)")"
+MSG="${2:-Cortex OS 0.1.0: primeira versão pública (protótipo)}"
+# Depois da primeira publicação, empilha em cima do que já está no GitHub (sem force push).
+if git rev-parse --verify -q github/main >/dev/null; then
+  COMMIT="$(git commit-tree "$TREE" -p github/main -m "$MSG")"
+else
+  COMMIT="$(git commit-tree "$TREE" -m "$MSG")"
+fi
 git branch -f publicar "$COMMIT"
 echo "Branch 'publicar' atualizada: $(git rev-parse --short publicar) (a main continua com o histórico completo)"
 echo "Publicar só ela:  git push <remoto> publicar:main   (nunca use --all nem --mirror)"
